@@ -1,6 +1,6 @@
 # Spécification fonctionnelle — Stride
 
-Ce que fait Stride, pour qui, et ce qu'il ne fait pas. Le vocabulaire est défini dans [GLOSSAIRE.md](GLOSSAIRE.md).
+Ce que fait Stride, pour qui, et ce qu'il ne fait pas.
 
 ## 1. Vision
 
@@ -25,7 +25,7 @@ Un seul utilisateur, qui planifie ses propres séances et renseigne ce qu'il a r
   écrit des notes privées ou publiques, et peut renseigner le réalisé de n'importe quel athlète.
   Un plan peut avoir plusieurs entraîneurs, qui ont tous les mêmes droits.
 - **Athlète** : consulte ce que l'entraîneur lui montre et renseigne son propre réalisé.
-  Il ne peut ni écrire ni modifier une séance.
+  Il ne peut ni écrire ni modifier le prévu d'une séance.
 - Une séance peut mélanger des parties communes et des parties propres à certains athlètes.
 - L'athlète garde son historique, réalisé et séance prévue correspondante, même s'il quitte
   un plan ou si le plan est supprimé.
@@ -39,14 +39,14 @@ Un seul utilisateur, qui planifie ses propres séances et renseigne ce qu'il a r
   (matin, midi ou soir, facultatif), son prévu, son réalisé, son statut et un commentaire.
 - **Types de séance** : des types par défaut, et la possibilité d'en créer, de les renommer
   et de changer leur couleur.
-- **Prévu texte** : le prévu est écrit en texte libre.
-- **Prévu par blocs** : le prévu est une suite de blocs, de séries et de récupérations, combinés
+- **Séance texte** : le prévu est écrit en texte libre.
+- **Séance par blocs** : le prévu est une suite de blocs, de séries et de récupérations, combinés
   librement. Une série peut contenir d'autres séries. Chaque bloc a un type facultatif et
   personnalisable, une mesure (durée ou distance), un nombre de répétitions, une récupération,
   une cible et une note.
-- **Changer de forme** : un prévu texte peut devenir un prévu par blocs, et inversement,
+- **Changer de forme** : une séance texte peut devenir une séance par blocs, et inversement,
   tant qu'aucun réalisé n'est saisi. Des blocs vers le texte, le texte est rédigé automatiquement.
-- **Modèles de séance** : enregistrer une séance, avec son prévu texte ou par blocs, pour la réutiliser.
+- **Modèles de séance** : enregistrer une séance texte ou par blocs pour la réutiliser.
 - **Dupliquer et déplacer** : dupliquer une séance ou une semaine entière, déplacer une séance
   vers un autre jour. La copie reprend le prévu, pas le réalisé : c'est une nouvelle séance, à faire.
 - **Réalisé** : durée, distance et fréquence cardiaque moyenne saisies, allure moyenne calculée,
@@ -82,7 +82,7 @@ Chaque fonctionnalité est détaillée ici juste avant d'être développée.
   avec une montre ou Strava.
 - **Sprint, haies et muscu** : pas de fonctionnalités propres (type de départ, haies, exercices
   avec séries et charges). Le modèle générique les couvre en V1.
-- **Analyse automatique du texte** : un prévu texte ne se transforme pas tout seul en prévu par blocs,
+- **Analyse automatique du texte** : une séance texte ne se transforme pas toute seule en blocs,
   on construit les blocs soi-même.
 
 ## 6. Questions ouvertes
