@@ -17,12 +17,16 @@ Conséquence structurante : **l'API est le centre du système**. Le web et le mo
 
 | Couche | Choix |
 |---|---|
-| API | ASP.NET Core Web API (.NET 10 LTS), REST |
+| API | ASP.NET Core (.NET 11 STS), REST, Minimal APIs |
 | ORM | Entity Framework Core (provider Npgsql) |
 | Base de données | PostgreSQL, dans Docker en local |
-| Contrat d'API | OpenAPI (Swagger), avec un client TypeScript généré (NSwag ou orval) |
+| Contrat d'API | OpenAPI, document généré nativement par ASP.NET Core (`Microsoft.AspNetCore.OpenApi`) |
+| Client d'API | Client TypeScript généré par orval, sous forme de hooks TanStack Query |
 | Front web | React + TypeScript + Vite (SPA) |
 | Données côté front | TanStack Query |
+| Style et composants | Tailwind CSS, shadcn/ui, Motion |
+| Tests | xUnit côté API, Vitest côté front |
+| Qualité du code | Warnings bloquants et `dotnet format` côté API, ESLint et Prettier côté front |
 | Mobile (plus tard) | React Native + Expo |
 | Monorepo | pnpm workspaces (Turborepo si besoin plus tard) |
 | Auth (plus tard) | Tokens JWT + refresh token (ASP.NET Identity ou fournisseur externe) |
@@ -63,6 +67,24 @@ tests/
 - La configuration passe par des variables d'environnement ou les user-secrets, **jamais de secret dans le code**.
 - Les **migrations EF Core** sont en place dès le premier jour.
 - Le contrat OpenAPI fait foi, et le client TypeScript est régénéré à chaque changement d'API.
+- Les endpoints sont écrits en **Minimal APIs**, pas en contrôleurs :
+  - un fichier par fonctionnalité regroupe ses endpoints avec `MapGroup` (par exemple `WorkoutEndpoints.cs`
+    pour les routes `/workouts`) ;
+  - `Program.cs` ne fait que brancher ces groupes, aucun endpoint n'y est écrit directement ;
+  - les endpoints renvoient des `TypedResults`, pour que le document OpenAPI décrive toutes leurs réponses.
+- Les **warnings sont traités comme des erreurs** : le build échoue s'il en reste un.
+- **.NET est mis à jour chaque année**, à chaque version majeure. .NET 11 (STS) est supporté jusqu'au
+  14 novembre 2028.
+
+### Conventions
+
+- La date d'une séance est un **jour, sans heure ni fuseau horaire** (`DateOnly`).
+- Les identifiants sont des **GUID**, générés sans dépendre de la base.
+
+### Tests
+
+- **xUnit**, en commençant par les tests du domaine.
+- Les tests avec une vraie base de données seront décidés quand le besoin apparaîtra.
 
 ## Base de données
 
@@ -86,6 +108,19 @@ tests/
 - **Règle d'or : aucune logique métier dans les composants d'interface.** Toute la logique va dans un
   package `shared` en TypeScript pur, sans dépendance au DOM, pour qu'il soit réutilisable tel quel par le mobile.
 - L'URL de l'API est fournie par la variable `VITE_API_URL` (une valeur pour le dev, une pour la prod).
+- Tests avec **Vitest**, qualité du code avec **ESLint** et **Prettier**.
+
+### Interface
+
+L'interface est une priorité : elle doit être moderne, très soignée et agréable à utiliser.
+
+- **Tailwind CSS** pour le style, **shadcn/ui** pour les composants (leur code est copié dans le projet,
+  donc entièrement personnalisable), **Motion** pour les animations et les transitions.
+- Des composants animés de **Magic UI** ou d'**Aceternity UI** peuvent être repris au cas par cas, quand une
+  maquette le demande. Chaque ajout est soumis à validation.
+- **Les maquettes précèdent le code** : une direction visuelle (couleurs, typographie, ambiance), puis chaque
+  écran, validés avant d'être développés.
+- Chaque incrément front inclut ses **finitions** : états de chargement, transitions, survol, responsive.
 
 ### Cloudflare Pages
 
@@ -129,6 +164,5 @@ tests/
 - [ ] Hébergement de l'API (Render, Railway, Fly.io, Azure App Service, VPS…)
 - [ ] Hébergement de la base de prod (managé ou VPS)
 - [ ] Fournisseur d'authentification
-- [ ] Bibliothèque UI et composants (calendrier, graphiques)
-- [ ] Outil de génération du client API (NSwag ou orval)
+- [ ] Bibliothèque de calendrier et de graphiques
 - [ ] Moment du passage à une PWA ou à Expo
