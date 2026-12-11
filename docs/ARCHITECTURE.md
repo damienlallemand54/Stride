@@ -45,7 +45,7 @@ Conséquence structurante : **l'API est le centre du système**. Le web et le mo
 
 ```
 src/
-  Api/             -> contrôleurs / endpoints, DI, configuration (adaptateur entrant)
+  Api/             -> endpoints (Minimal APIs), DI, configuration (adaptateur entrant)
   Application/     -> cas d'usage, ports (interfaces)
   Domain/          -> entités et règles métier, aucune dépendance technique
   Infrastructure/  -> EF Core, PostgreSQL, implémentation des ports (adaptateur sortant)
@@ -153,7 +153,8 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
     web/            -> React + Vite (Cloudflare Pages)
     mobile/         -> Expo (plus tard)
   packages/
-    shared/         -> types, client API généré, logique métier TS pur
+    shared/         -> types et logique métier, TypeScript pur
+    api-client/     -> client d'API généré par orval (hooks TanStack Query), jamais modifié à la main
   api/              -> solution .NET (Api, Application, Domain, Infrastructure, tests)
   docker-compose.yml
   docs/             -> documentation du projet
