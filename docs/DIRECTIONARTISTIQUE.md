@@ -78,7 +78,8 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 
 - **La profondeur se fait par des surfaces plus claires**, pas par des ombres.
 - **Types de séance : une couleur par niveau d'intensité et d'impact musculaire**, pas une couleur par type.
-  Chaque type est rangé dans un niveau, et prend sa couleur.
+  Chaque type est rangé dans un niveau, et prend sa couleur. Les exemples ci-dessous sont indicatifs :
+  les types par défaut restent à définir (voir les questions ouvertes de [SPEC.md](SPEC.md)).
 
   | Niveau | Couleur | Exemples de types |
   |---|---|---|
@@ -87,8 +88,10 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
   | Intensité | `#FF5CC8` | VMA, côtes, spé, musculation |
 
   Les teintes vont du froid au chaud quand l'intensité monte, sans aller jusqu'à l'orange ni au rouge,
-  réservés aux statuts. Pas de couleur libre en V1 ; un nuancier de teintes compatibles viendra après.
-- **Barre de répartition du bilan** : des segments pleins, un par niveau, avec un court fondu à chaque jonction.
+  réservés aux statuts. Les couleurs des niveaux ne sont pas modifiables en V1 ; un nuancier de teintes
+  compatibles viendra après. Limite connue : le rose Intensité reste assez proche du rouge « non faite » ;
+  la forme de la croix les distingue, à vérifier sur une séance Intensité non faite.
+- **Barre de répartition du bilan de la semaine** : des segments pleins, un par niveau, avec un court fondu à chaque jonction.
   Pas de dégradé continu, qui ne laisserait plus lire les proportions.
 - **Statuts : des icônes au trait, sans pastille.** Le mot s'affiche au survol et au focus, et il est
   toujours lu par les lecteurs d'écran. À faire : aucune icône. Pour les trois autres, une même logique :
