@@ -37,8 +37,9 @@ Un seul utilisateur, qui planifie ses propres séances et renseigne ce qu'il a r
 - **Calendrier** : vues semaine, 3 semaines (précédente, courante, suivante) et mois.
 - **Séances** : plusieurs séances par jour, chacune avec son type, son moment de la journée
   (matin, midi ou soir, facultatif), son prévu, son réalisé, son statut et un commentaire.
-- **Types de séance** : des types par défaut, et la possibilité d'en créer, de les renommer
-  et de changer leur couleur.
+- **Types de séance** : des types par défaut, et la possibilité d'en créer et de les renommer.
+  Chaque type est rangé par l'utilisateur dans un niveau d'intensité et d'impact musculaire :
+  récupération, seuil ou intensité. La couleur d'un type est celle de son niveau.
 - **Séance texte** : le prévu est écrit en texte libre.
 - **Séance par blocs** : le prévu est une suite de blocs, de séries et de récupérations, combinés
   librement. Une série peut contenir d'autres séries. Chaque bloc a un type facultatif et
@@ -56,8 +57,9 @@ Un seul utilisateur, qui planifie ses propres séances et renseigne ce qu'il a r
   Modifié : la séance a été faite, mais autrement que prévu. Le prévu reste tel quel, et le réalisé
   décrit ce qui a été fait.
 - **Compétitions** : une séance particulière, avec en plus l'épreuve, l'objectif et le résultat.
-- **Vue d'ensemble** : kilométrage par semaine, mois et année, temps d'entraînement,
-  charge (RPE × durée), répartition par type de séance. La charge vaut 0 pour une séance ✘.
+- **Vue d'ensemble** : kilométrage par semaine, mois et année, temps de course,
+  temps de musculation (renfo compris), charge (RPE × durée), répartition du temps de course
+  par niveau. La charge vaut 0 pour une séance ✘.
   Elle n'est pas calculée s'il manque le RPE ou la durée, et ces séances sans charge sont signalées.
 
 ## 4. Détail des fonctionnalités
@@ -77,6 +79,9 @@ Chaque fonctionnalité est détaillée ici juste avant d'être développée.
 - **Plusieurs utilisateurs** : comptes, rôles d'entraîneur et d'athlète, invitations, séances
   personnalisées par athlète (voir la section 2).
 - **Tableau de bord personnalisable** : choix et disposition des panneaux affichés.
+- **Bilan personnalisable** : choisir les indicateurs du bilan de la semaine (un sprinteur n'a que faire des km).
+- **Couleurs personnalisables** : un nuancier de teintes compatibles avec les statuts, pour changer
+  la couleur d'un niveau.
 - **Application mobile.**
 - **Import et synchronisation** : pas d'import d'un historique existant, pas de synchronisation
   avec une montre ou Strava.
@@ -89,3 +94,6 @@ Chaque fonctionnalité est détaillée ici juste avant d'être développée.
 
 - **Organisation des séances** : par groupe, par plan, ou les deux ? À réfléchir avant
   de concevoir la version multi-utilisateurs.
+- **Types de séance par défaut** : lesquels, et dans quel niveau ? Pour les sprinteurs notamment
+  (mobilité, aérobie, technique de course, sprint court, sprint long, musculation…).
+  À définir avec des entraîneurs.
