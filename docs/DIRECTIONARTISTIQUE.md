@@ -3,8 +3,8 @@
 L'identité visuelle de Stride : logo, couleurs, typographie, formes, mouvement et ton.
 Les choix techniques de l'interface (Tailwind CSS, shadcn/ui, Motion) sont dans [ARCHITECTURE.md](ARCHITECTURE.md).
 
-Les planches visuelles sont dans le tableau de design (lien privé) : https://claude.ai/artifact/4WaGnP2tGdtuLLa8PNTWwt,
-artboards « Direction artistique » et « Logos finalistes ».
+Ce document se suffit à lui-même. Les planches visuelles qui l'illustrent sont dans un tableau de design
+privé (https://claude.ai/artifact/4WaGnP2tGdtuLLa8PNTWwt, artboards « Direction artistique » et « Logos finalistes »).
 
 ## Positionnement
 
@@ -45,7 +45,9 @@ d'un seul trait qui s'affine vers les pieds.
 ### Tracé de référence
 
 Dessiné sur une grille de 64 à partir de cinq points (pied arrière, genou arrière, hanche, genou avant,
-pied avant). Le tibia avant est parallèle à la cuisse arrière. La couleur suit le contexte (`currentColor`).
+pied avant). Le tibia avant est parallèle à la cuisse arrière. La couleur suit le contexte (`currentColor`),
+ce qui ne fonctionne que si le SVG est inséré dans la page : en fichier autonome (favicon, `<img>`),
+la couleur doit être écrite dans le fichier.
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -57,7 +59,7 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 
 ## Couleurs
 
-**Le citron se mérite.** Il a trois usages, et seulement trois :
+**Le citron se mérite.** Hors logo, il a trois usages, et seulement trois :
 
 - l'action principale, une seule par écran ;
 - le marquage d'aujourd'hui ;
@@ -75,9 +77,11 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 | Texte secondaire | `#9AA3AF` | Légendes, détails |
 
 - **La profondeur se fait par des surfaces plus claires**, pas par des ombres.
-- **Types de séance : teintes froides uniquement**, personnalisables : cyan `#67C6E3`, violet `#A78BFA`,
-  magenta `#E879F9`, gris-bleu `#94A3B8`. Elles ne se confondent jamais avec les statuts.
-- **Statuts : des icônes au trait, sans pastille**, le mot au survol. Une même logique pour les trois :
+- **Types de séance : une palette imposée de teintes froides**, dans laquelle l'utilisateur choisit la couleur
+  de chaque type : cyan `#67C6E3`, violet `#A78BFA`, magenta `#E879F9`, gris-bleu `#94A3B8`.
+  Pas de couleur libre, pour qu'un type ne se confonde jamais avec un statut.
+- **Statuts : des icônes au trait, sans pastille.** Le mot s'affiche au survol et au focus, et il est
+  toujours lu par les lecteurs d'écran. À faire : aucune icône. Pour les trois autres, une même logique :
   coche citron `#C6F432` (fait), flèches orange `#FF9F43` (modifié), croix rouge `#FF4D6A` (non faite).
   La forme suffit à les distinguer, y compris pour les daltoniens. Une séance non faite a aussi son prévu barré.
 - **Pas de mode clair en V1.** Il sera à prévoir pour le mobile, avec un accent plus foncé : le citron
@@ -112,8 +116,10 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 - **Le couloir du jour s'allume** : deux traits citron à gauche et à droite, sans bord en haut ni en bas,
   et une légère lueur citron. Traits et lueur apparaissent en fondu dans l'en-tête et s'éteignent en fondu
   sur la dernière ligne : le couloir n'a ni début ni fin. Les traits sont pleins là où sont les séances.
-- **Icônes au trait** de 1,6 px, bouts arrondis (jeu Lucide de shadcn/ui).
-  Exception : le croissant de lune plein du jour de repos.
+- **Icônes au trait** de 1,6 px, bouts arrondis : jeu Lucide de shadcn/ui, réglé à `strokeWidth={1.6}`
+  (2 px par défaut).
+  Exception : le croissant de lune plein du jour de repos, c'est-à-dire un jour sans aucun créneau coché.
+  Les moments de la journée (matin, midi, soir) s'écrivent en texte, pas en icône.
 
 ## Mouvement
 
