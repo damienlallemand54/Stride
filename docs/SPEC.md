@@ -37,8 +37,12 @@ Un seul utilisateur, qui planifie ses propres séances et renseigne ce qu'il a r
 - **Calendrier** : vues semaine, 3 semaines (précédente, courante, suivante) et mois.
 - **Séances** : plusieurs séances par jour, chacune avec son type, son moment de la journée
   (matin, midi ou soir, facultatif), son prévu, son réalisé, son statut et un commentaire.
-- **Types de séance** : des types par défaut, et la possibilité d'en créer, de les renommer
-  et de changer leur couleur.
+- **Types de séance** : des types par défaut, et la possibilité d'en créer et de les renommer.
+  Chaque type est rangé par l'utilisateur dans un niveau d'intensité et d'impact musculaire :
+  récupération, seuil ou haute intensité. La couleur d'un type est celle de son niveau.
+  Chaque type a aussi une nature, course ou musculation (renfo compris) : elle décide si son temps
+  compte comme temps de course ou comme temps de musculation. Pour un type musculation,
+  le niveau ne donne que la couleur : la répartition par niveau ne compte que la course.
 - **Séance texte** : le prévu est écrit en texte libre.
 - **Séance par blocs** : le prévu est une suite de blocs, de séries et de récupérations, combinés
   librement. Une série peut contenir d'autres séries. Chaque bloc a un type facultatif et
@@ -56,9 +60,11 @@ Un seul utilisateur, qui planifie ses propres séances et renseigne ce qu'il a r
   Modifié : la séance a été faite, mais autrement que prévu. Le prévu reste tel quel, et le réalisé
   décrit ce qui a été fait.
 - **Compétitions** : une séance particulière, avec en plus l'épreuve, l'objectif et le résultat.
-- **Vue d'ensemble** : kilométrage par semaine, mois et année, temps d'entraînement,
-  charge (RPE × durée), répartition par type de séance. La charge vaut 0 pour une séance ✘.
+- **Vue d'ensemble** : kilométrage par semaine, mois et année, temps de course, temps de musculation,
+  charge (RPE × durée), répartition du temps de course par niveau. La charge vaut 0 pour une séance ✘.
   Elle n'est pas calculée s'il manque le RPE ou la durée, et ces séances sans charge sont signalées.
+  Les temps se calculent sur la durée réalisée : une séance ✘ ou à faire compte 0.
+  Le bilan de la semaine, affiché sous la vue semaine, est la vue d'ensemble de cette semaine.
 
 ## 4. Détail des fonctionnalités
 
@@ -77,11 +83,16 @@ Chaque fonctionnalité est détaillée ici juste avant d'être développée.
 - **Plusieurs utilisateurs** : comptes, rôles d'entraîneur et d'athlète, invitations, séances
   personnalisées par athlète (voir la section 2).
 - **Tableau de bord personnalisable** : choix et disposition des panneaux affichés.
+- **Bilan personnalisable** : choisir les indicateurs du bilan de la semaine (par exemple, sans le
+  kilométrage pour un sprinteur).
+- **Couleurs personnalisables** : un nuancier de teintes compatibles avec les statuts, pour changer
+  la couleur d'un niveau.
 - **Application mobile.**
 - **Import et synchronisation** : pas d'import d'un historique existant, pas de synchronisation
   avec une montre ou Strava.
-- **Sprint, haies et muscu** : pas de fonctionnalités propres (type de départ, haies, exercices
-  avec séries et charges). Le modèle générique les couvre en V1.
+- **Sprint, haies et musculation** : pas de fonctionnalités propres (type de départ, haies, exercices
+  avec séries et charges). Le modèle générique les couvre en V1 ; seul le temps de musculation
+  est compté à part dans la vue d'ensemble.
 - **Analyse automatique du texte** : une séance texte ne se transforme pas toute seule en blocs,
   on construit les blocs soi-même.
 
@@ -89,3 +100,10 @@ Chaque fonctionnalité est détaillée ici juste avant d'être développée.
 
 - **Organisation des séances** : par groupe, par plan, ou les deux ? À réfléchir avant
   de concevoir la version multi-utilisateurs.
+- **Types de séance par défaut** : lesquels, et dans quel niveau ? Pour les sprinteurs notamment
+  (mobilité, aérobie, technique de course, sprint court, sprint long, musculation…).
+  À définir avec des entraîneurs.
+- **Niveaux d'intensité** : trois niveaux fixes, ou l'utilisateur peut-il en créer ? Créer un niveau
+  suppose de lui choisir une couleur, donc le nuancier, hors V1.
+- **Niveau et nature d'une séance par blocs** : par séance, selon son type, ou par bloc, si le type
+  d'un bloc est un type de séance ? La question se pose pour une séance qui mêle course et renfo.

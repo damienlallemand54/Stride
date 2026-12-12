@@ -4,7 +4,8 @@ L'identité visuelle de Stride : logo, couleurs, typographie, formes, mouvement 
 Les choix techniques de l'interface (Tailwind CSS, shadcn/ui, Motion) sont dans [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Ce document se suffit à lui-même. Les planches visuelles qui l'illustrent sont dans un tableau de design
-privé (https://claude.ai/artifact/4WaGnP2tGdtuLLa8PNTWwt, artboards « Direction artistique » et « Logos finalistes »).
+privé (https://claude.ai/artifact/4WaGnP2tGdtuLLa8PNTWwt, artboards « Direction artistique », « Logos finalistes »
+et « Stride — vue Semaine »).
 
 ## Positionnement
 
@@ -77,9 +78,23 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 | Texte secondaire | `#9AA3AF` | Légendes, détails |
 
 - **La profondeur se fait par des surfaces plus claires**, pas par des ombres.
-- **Types de séance : une palette imposée de teintes froides**, dans laquelle l'utilisateur choisit la couleur
-  de chaque type : cyan `#67C6E3`, violet `#A78BFA`, magenta `#E879F9`, gris-bleu `#94A3B8`.
-  Pas de couleur libre, pour qu'un type ne se confonde jamais avec un statut.
+- **Types de séance : une couleur par niveau d'intensité et d'impact musculaire**, pas une couleur par type.
+  Chaque type est rangé dans un niveau, et prend sa couleur. Les exemples ci-dessous sont indicatifs :
+  les types par défaut restent à définir (voir les questions ouvertes de [SPEC.md](SPEC.md)).
+
+  | Niveau | Couleur | Exemples de types |
+  |---|---|---|
+  | Récupération | `#3EE6C1` | Footing, récup |
+  | Seuil | `#7C83FF` | Seuil 1, seuil 2 |
+  | Haute intensité | `#FF5CC8` | VMA, côtes, spé, musculation |
+
+  Les teintes vont du froid au chaud quand l'intensité monte, sans aller jusqu'à l'orange ni au rouge,
+  réservés aux statuts. Les couleurs des niveaux ne sont pas modifiables en V1 ; un nuancier de teintes
+  compatibles viendra après. Limite connue : le rose Haute intensité reste assez proche du rouge « non faite » ;
+  la forme de la croix les distingue, à vérifier sur une séance de haute intensité non faite.
+- **Barre de répartition du bilan de la semaine** : la répartition du temps de course, un segment plein
+  par niveau, avec un court fondu à chaque jonction.
+  Pas de dégradé continu, qui ne laisserait plus lire les proportions.
 - **Statuts : des icônes au trait, sans pastille.** Le mot s'affiche au survol et au focus, et il est
   toujours lu par les lecteurs d'écran. À faire : aucune icône. Pour les trois autres, une même logique :
   coche citron `#C6F432` (fait), flèches orange `#FF9F43` (modifié), croix rouge `#FF4D6A` (non faite).
