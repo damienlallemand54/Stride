@@ -72,17 +72,24 @@ deux thèmes ; ils échangent leurs rôles d'un thème à l'autre.
 | Bleu nuit | `#0D1424` | Le fond du thème sombre, l'encre du thème clair (texte, boutons actifs, logo) |
 | Crème | `#F5F1E8` | Le fond du thème clair |
 
-**Le citron se mérite.** Hors logo, il a trois usages, et seulement trois :
+**Le citron se mérite.** Hors logo, il a trois usages principaux :
 
 - l'action principale, une seule par écran ;
 - le marquage d'aujourd'hui ;
 - la coche des séances faites, **toujours en trait, jamais en pastille pleine**.
 
-Seule exception, imposée par l'accessibilité : le contour du focus clavier, en citron sur le thème sombre.
+Et quelques touches discrètes, dont la liste est fermée : rien d'autre ne passe en citron.
 
-**En thème clair, le citron n'est qu'un aplat** : le bouton principal, avec son texte en bleu nuit, et la
-teinte légère du couloir du jour. Pour un texte ou un trait fin (coche, numéro du jour),
-on utilise le **citron encre** `#4F6B00` : le citron pur est illisible sur fond clair.
+- le contour du focus clavier, imposé par l'accessibilité (en bleu nuit sur le thème clair) ;
+- le titre du bilan de la semaine ;
+- la barre de progression vers un objectif (le kilométrage de la semaine) ;
+- l'icône active du rail de navigation, sur un fond citron très léger ;
+- les liens survolés.
+
+**En thème clair, le citron n'est qu'un aplat** : le bouton principal, avec son texte en bleu nuit, la teinte
+légère du couloir du jour et le fond de l'icône active du rail. Pour un texte ou un trait fin (coche, numéro du
+jour, titre du bilan, barre de progression, liens survolés), on utilise le **citron encre** `#4F6B00` : le
+citron pur est illisible sur fond clair.
 
 ### Couleurs sémantiques
 
@@ -111,7 +118,7 @@ que les rôles : changer de thème revient à changer de palette.
 | Texte (`--text`) | Texte principal, titres, valeurs | `#F3F5FA` | `#0D1424` |
 | Texte doux (`--text-soft`) | Texte courant, km du jour | `#C5CDDB` | `#363F55` |
 | Texte secondaire (`--text-muted`) | Légendes, étiquettes, détails | `#97A2B6` | `#5E677B` |
-| Grands chiffres atténués (`--text-dim`) | Numéros des jours passés, jamais sur la surface haute | `#5F6B84` | `#857E70` |
+| Grands chiffres atténués (`--text-dim`) | Numéros des jours passés ; grand texte uniquement (3:1, jamais 4,5:1) | `#66728C` | `#857E70` |
 | Barre de volume (`--volume`) | Km du jour sous le numéro | `#E8ECF4` | `#0D1424` |
 | Bouton actif (`--pill-bg`) | Fond du créneau ou de la vue sélectionnés | `#F3F5FA` | `#0D1424` |
 | Texte du bouton actif (`--pill-fg`) | — | `#0D1424` | `#FFFDF8` |
@@ -124,7 +131,7 @@ que les rôles : changer de thème revient à changer de palette.
 | Barre d'accent (`--accent-bar`) | Progression vers un objectif | `#C6F432` | `#4F6B00` |
 | Traits du couloir du jour (`--accent-line`) | — | `rgba(198,244,50,0.85)` | `rgba(79,107,0,0.7)` |
 | Lueur du couloir du jour (`--accent-wash`) | — | `rgba(198,244,50,0.06)` | `rgba(198,244,50,0.10)` |
-| Accent doux (`--accent-soft`) | Fond de l'icône active du rail | `rgba(198,244,50,0.12)` | `rgba(198,244,50,0.32)` |
+| Accent doux (`--accent-soft`) | Fond de l'icône active du rail, toujours avec l'icône en accent encre : le fond seul ne suffit pas à signaler l'état actif | `rgba(198,244,50,0.12)` | `rgba(198,244,50,0.32)` |
 | Modifié (`--warning`) | Icône du statut modifié | `#FF9F43` | `#B4530A` |
 | Avertissement encre (`--warning-ink`) | Texte « À compléter » | `#FFB36B` | `#A84C08` |
 | Contour d'avertissement (`--warning-line`) | — | `rgba(255,159,67,0.45)` | `rgba(180,83,10,0.40)` |
@@ -218,7 +225,7 @@ clair, prévu pour le mobile, ne sera qu'une seconde palette.
   5. le couloir du jour, qui s'allume en fondu une fois les cartes en place ;
   6. les barres (volume du jour, répartition), qui se remplissent en dernier.
 
-  Les départs s'échelonnent sur moins d'une seconde ; la séquence complète dure environ 1,6 s.
+  La séquence complète dure environ 1,6 s.
 - **Une animation terminée ne fige pas l'élément dans son état final**, pour ne pas bloquer les effets de
   survol (une carte survolée se soulève de 2 px).
 - **Les mouvements réduits sont respectés** : si le système le demande, toutes les animations sont coupées.

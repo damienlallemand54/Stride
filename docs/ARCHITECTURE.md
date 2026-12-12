@@ -238,5 +238,6 @@ une file de synchronisation, et recalculer les bilans sur le téléphone dupliqu
       les écritures. Ces données de santé stockées sur le téléphone doivent être chiffrées.
 - [ ] RGPD, avant d'ouvrir l'app à d'autres utilisateurs : certification HDS (a priori non requise, faute d'activité
       de soin, à confirmer ; elle pèse sur le choix de l'hébergeur), durées de conservation (sauvegardes
-      comprises), chiffrement, contrats avec les sous-traitants (art. 28, Cloudflare compris pour le front),
-      mineurs (moins de 15 ans en France : consentement parental, probable avec les entraîneurs)
+      comprises), chiffrement au repos de la base et des sauvegardes, contrats avec les sous-traitants
+      (art. 28, Cloudflare compris pour le front), mineurs (moins de 15 ans en France : consentement
+      parental, probable avec les entraîneurs)
