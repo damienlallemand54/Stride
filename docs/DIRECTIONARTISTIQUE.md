@@ -34,7 +34,7 @@ d'un seul trait qui s'affine vers les pieds.
 | Symbole citron sur nuit | Icône en mode sombre (iOS) |
 | Symbole monochrome | Icônes teintées (iOS) et icônes à thème (Android) |
 | Symbole citron, sans tuile | Dans l'appli : rail de navigation, en-tête |
-| Logotype : symbole + « STRIDE » en Barlow Condensed italique 800 | Écran de démarrage, site, en-tête mobile |
+| Logotype : symbole + « STRIDE » en Barlow Condensed italique 800, en SVG (fichier à produire) | Écran de démarrage, site, en-tête mobile |
 
 ### Règles
 
@@ -108,7 +108,7 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 |---|---|
 | Barlow Condensed 800 | Grands chiffres (numéros de jour) |
 | Barlow Condensed 700 | Titres, valeurs (km), étiquettes en capitales espacées |
-| Barlow Condensed 800 italique | Réservé au logotype |
+| Barlow Condensed 800 italique | Réservé au logotype, livré en SVG vectorisé : l'app ne charge pas cette graisse |
 | Inter 400 à 700 | Tout le reste |
 
 - **Chiffres à chasse fixe** (`font-variant-numeric: tabular-nums`) pour les allures, chronos et km.

@@ -87,10 +87,10 @@ Chaque fonctionnalité est détaillée ici juste avant d'être développée.
   kilométrage pour un sprinteur).
 - **Couleurs personnalisables** : un nuancier de teintes compatibles avec les statuts, pour changer
   la couleur d'un niveau.
-- **Application mobile.** Dans sa première version, sans connexion, on peut consulter les dernières
-  données reçues, mais pas saisir. L'appli signale clairement qu'elle est hors ligne, et que les données
-  affichées datent de la dernière synchronisation et ne sont peut-être plus à jour. La saisie hors ligne,
-  synchronisée au retour du réseau, est une piste pour plus tard.
+- **Application mobile** : hors V1. Dans sa première version, sans connexion, on peut consulter la semaine
+  en cours, la suivante et les semaines déjà consultées, mais pas saisir. L'appli signale clairement
+  qu'elle est hors ligne, et que les données affichées datent de la dernière mise à jour et ne sont
+  peut-être plus à jour. La saisie hors ligne, envoyée au retour du réseau, est une piste pour plus tard.
 - **Import et synchronisation** : pas d'import d'un historique existant, pas de synchronisation
   avec une montre ou Strava.
 - **Sprint, haies et musculation** : pas de fonctionnalités propres (type de départ, haies, exercices
