@@ -1,6 +1,6 @@
 # Direction artistique
 
-L'identité visuelle de Stride : logo, couleurs, typographie, formes, mouvement et ton.
+L'identité visuelle de Stride : logo, couleurs, typographie, formes, mouvement, accessibilité et ton.
 Les choix techniques de l'interface (Tailwind CSS, shadcn/ui, Motion) sont dans [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Ce document se suffit à lui-même. Les planches visuelles qui l'illustrent sont dans un tableau de design
@@ -30,18 +30,21 @@ d'un seul trait qui s'affine vers les pieds.
 
 | Déclinaison | Usage |
 |---|---|
-| Symbole noir sur citron | Icône d'appli, favicon |
-| Symbole citron sur nuit | Icône en mode sombre (iOS) |
+| Symbole bleu nuit sur citron | Icône d'appli, favicon |
+| Symbole citron sur bleu nuit | Icône en mode sombre (iOS) |
 | Symbole monochrome | Icônes teintées (iOS) et icônes à thème (Android) |
-| Symbole citron, sans tuile | Dans l'appli : rail de navigation, en-tête |
-| Logotype : symbole + « STRIDE » en Barlow Condensed italique 800 (fichier SVG à produire) | Écran de démarrage, site, en-tête mobile |
+| Symbole citron, sans tuile | Dans l'appli en thème sombre : rail de navigation, en-tête |
+| Symbole bleu nuit, sans tuile | Dans l'appli en thème clair |
+| Logotype : symbole + « STRIDE » en Barlow Condensed italique 800 (fichier SVG à produire) | Écran de démarrage, site, en-tête mobile ; citron sur bleu nuit ou bleu nuit sur crème |
 
 ### Règles
 
 - **Un seul dessin, jamais retouché selon la taille.** Seul le cadrage change d'un format à l'autre.
 - **Zone de protection** : un quart de la hauteur du symbole, tout autour.
 - **Tailles minimales** : 16 px pour le symbole, 80 px de large pour le logotype.
-- **Interdits** : citron sur fond blanc (contraste d'environ 1,3:1), contour, ombre, dégradé, déformation.
+- **Couleur selon le fond** : bleu nuit sur citron, citron sur bleu nuit, bleu nuit sur crème.
+- **Interdits** : citron sur fond clair (contraste d'environ 1,3:1 sur du blanc), contour, ombre, dégradé,
+  déformation.
 
 ### Tracé de référence
 
@@ -60,47 +63,117 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 
 ## Couleurs
 
-**Le citron se mérite.** Hors logo, il a trois usages, et seulement trois :
+**Un trio : citron, bleu nuit, crème.** Le couple citron et bleu nuit est la signature de Stride, dans les
+deux thèmes ; ils échangent leurs rôles d'un thème à l'autre.
+
+| Couleur | Valeur | Rôle |
+|---|---|---|
+| Citron | `#C6F432` | L'accent de la marque, dans les deux thèmes |
+| Bleu nuit | `#0D1424` | Le fond du thème sombre, l'encre du thème clair (texte, boutons actifs, logo) |
+| Crème | `#F5F1E8` | Le fond du thème clair |
+
+**Le citron se mérite.** Hors logo, il a trois usages principaux :
 
 - l'action principale, une seule par écran ;
 - le marquage d'aujourd'hui ;
 - la coche des séances faites, **toujours en trait, jamais en pastille pleine**.
 
-| Rôle | Couleur | Usage |
-|---|---|---|
-| Citron | `#C6F432` | Couleur de marque, action principale, aujourd'hui, coche « fait » |
-| Nuit | `#0B0D10` | Fond de l'appli |
-| Carte | `#121519` | Cartes et panneaux |
-| Carte du jour | `#1B2026` | Surface la plus claire |
-| Bordure | `#1F242A` | Bordures de 1 px |
-| Texte | `#F2F4F7` | Texte principal |
-| Texte doux | `#C9CED6` | Texte courant |
-| Texte secondaire | `#9AA3AF` | Légendes, détails |
+Et quelques touches discrètes, dont la liste est fermée : rien d'autre ne passe en citron.
+
+- le contour du focus clavier, imposé par l'accessibilité (en bleu nuit sur le thème clair) ;
+- le titre du bilan de la semaine ;
+- la barre de progression vers un objectif (le kilométrage de la semaine) ;
+- l'icône active du rail de navigation, sur un fond citron très léger ;
+- les liens survolés.
+
+**En thème clair, le citron n'est qu'un aplat** : le bouton principal, avec son texte en bleu nuit, la teinte
+légère du couloir du jour et le fond de l'icône active du rail. Pour un texte ou un trait fin (coche, numéro du
+jour, titre du bilan, barre de progression, liens survolés), on utilise le **citron encre** `#4F6B00` : le
+citron pur est illisible sur fond clair.
+
+### Couleurs sémantiques
+
+Chaque couleur est nommée par son rôle, et chaque thème donne une valeur à chaque rôle. Le code n'utilise
+que les rôles : changer de thème revient à changer de palette.
+
+| Rôle | Usage | Thème sombre | Thème clair |
+|---|---|---|---|
+| Fond (`--bg`) | Fond de l'app | `#0D1424` | `#F5F1E8` |
+| Surface (`--surface`) | Cartes et panneaux | `#151E33` | `#FFFDF8` |
+| Surface haute (`--surface-raised`) | Carte du jour | `#1D2840` | `#FFFFFF` |
+| Surface en retrait (`--surface-sunken`) | Séance non faite | `#111A2C` | `#F9F6EF` |
+| Surface au survol (`--surface-hover`) | Carte survolée | `#1A243B` | `#FFFFFF` |
+| Bordure (`--border`) | Bordures de 1 px, décoratives (cartes, panneaux) | `#222D45` | `#E5DFD2` |
+| Bordure appuyée (`--border-strong`) | Contour des boutons secondaires | `#2C3852` | `#D6CFBF` |
+| Bordure au survol (`--border-hover`) | Carte ou case survolée | `#3A4864` | `#BDB5A3` |
+| Bordure de champ (`--border-input`) | Contour des champs de saisie (3:1 minimum) | `#64748F` | `#88816F` |
+| Bordure du jour (`--border-today`) | Contour de la carte du jour | `#34415C` | `#CFC7B5` |
+| Séparateur (`--divider`) | Filets internes des cartes, boutons de navigation | `#253049` | `#EEE9DE` |
+| Couloir (`--lane`) | Lignes entre les colonnes de la semaine | `#1A2338` | `#E9E3D7` |
+| Créneau au survol (`--pip-hover`) | Bouton de créneau survolé, fond des barres | `#1C2640` | `#EDE8DC` |
+| Rail au survol (`--rail-hover`) | Icône du rail survolée | `#172036` | `#ECE7DB` |
+| Fond du bilan (`--summary-bg`) | Bloc bilan de la semaine | `#111B26` | `#FDFCF4` |
+| Filet du bilan (`--summary-line`) | Séparateurs du bilan | `#1C2A2C` | `#E8E4D3` |
+| Bordure du bilan (`--summary-border`) | Contour du bilan | `#243631` | `#DCD8C2` |
+| Texte (`--text`) | Texte principal, titres, valeurs | `#F3F5FA` | `#0D1424` |
+| Texte doux (`--text-soft`) | Texte courant, km du jour | `#C5CDDB` | `#363F55` |
+| Texte secondaire (`--text-muted`) | Légendes, étiquettes, détails | `#97A2B6` | `#5E677B` |
+| Grands chiffres atténués (`--text-dim`) | Numéros des jours passés ; grand texte uniquement (3:1, jamais 4,5:1) | `#66728C` | `#857E70` |
+| Barre de volume (`--volume`) | Km du jour sous le numéro | `#E8ECF4` | `#0D1424` |
+| Bouton actif (`--pill-bg`) | Fond du créneau ou de la vue sélectionnés | `#F3F5FA` | `#0D1424` |
+| Texte du bouton actif (`--pill-fg`) | — | `#0D1424` | `#FFFDF8` |
+| Logo (`--logo`) | Symbole dans l'app | `#C6F432` | `#0D1424` |
+| Accent (`--accent`) | Aplat : action principale | `#C6F432` | `#C6F432` |
+| Texte sur l'accent (`--on-accent`) | — | `#0D1424` | `#0D1424` |
+| Accent encre (`--accent-ink`) | Texte et trait : coche, numéro du jour, titre du bilan | `#C6F432` | `#4F6B00` |
+| Accent encre au survol (`--accent-ink-hover`) | Liens survolés | `#E2FF7A` | `#3E5500` |
+| Focus (`--focus`) | Contour du focus clavier | `#C6F432` | `#0D1424` |
+| Barre d'accent (`--accent-bar`) | Progression vers un objectif | `#C6F432` | `#4F6B00` |
+| Traits du couloir du jour (`--accent-line`) | — | `rgba(198,244,50,0.85)` | `rgba(79,107,0,0.7)` |
+| Lueur du couloir du jour (`--accent-wash`) | — | `rgba(198,244,50,0.06)` | `rgba(198,244,50,0.10)` |
+| Accent doux (`--accent-soft`) | Fond de l'icône active du rail, toujours avec l'icône en accent encre : le fond seul ne suffit pas à signaler l'état actif | `rgba(198,244,50,0.12)` | `rgba(198,244,50,0.32)` |
+| Modifié (`--warning`) | Icône du statut modifié | `#FF9F43` | `#B4530A` |
+| Avertissement encre (`--warning-ink`) | Texte « À compléter » | `#FFB36B` | `#A84C08` |
+| Contour d'avertissement (`--warning-line`) | — | `rgba(255,159,67,0.45)` | `rgba(180,83,10,0.40)` |
+| Fond d'avertissement (`--warning-wash`) | — | `rgba(255,159,67,0.08)` | `rgba(180,83,10,0.06)` |
+| Non faite (`--danger`) | Icône du statut non faite | `#FF5A72` | `#C42340` |
+
+Les mêmes rôles sont appliqués dans l'artboard « Stride — vue Semaine », qui bascule entre les deux thèmes.
+**La V1 n'a que le thème sombre**, mais le code utilise les couleurs sémantiques dès le départ : le thème
+clair, prévu pour le mobile, ne sera qu'une seconde palette.
 
 - **La profondeur se fait par des surfaces plus claires**, pas par des ombres.
 - **Types de séance : une couleur par niveau d'intensité et d'impact musculaire**, pas une couleur par type.
   Chaque type est rangé dans un niveau, et prend sa couleur. Les exemples ci-dessous sont indicatifs :
   les types par défaut restent à définir (voir les questions ouvertes de [SPEC.md](SPEC.md)).
 
-  | Niveau | Couleur | Exemples de types |
-  |---|---|---|
-  | Récupération | `#3EE6C1` | Footing, récup |
-  | Seuil | `#7C83FF` | Seuil 1, seuil 2 |
-  | Haute intensité | `#FF5CC8` | VMA, côtes, spé, musculation |
+  | Niveau | Thème sombre | Thème clair | Exemples de types |
+  |---|---|---|---|
+  | Récupération | `#36D4B1` | `#087A65` | Footing, récup |
+  | Seuil | `#8B8FFF` | `#4549D8` | Seuil 1, seuil 2 |
+  | Haute intensité | `#FF5CC8` | `#BE1B86` | VMA, côtes, spé, musculation |
 
   Les teintes vont du froid au chaud quand l'intensité monte, sans aller jusqu'à l'orange ni au rouge,
   réservés aux statuts. Les couleurs des niveaux ne sont pas modifiables en V1 ; un nuancier de teintes
   compatibles viendra après. Limite connue : le rose Haute intensité reste assez proche du rouge « non faite » ;
-  la forme de la croix les distingue, à vérifier sur une séance de haute intensité non faite.
+  la forme de la croix les distingue, à vérifier sur une séance de haute intensité non faite. En thème clair,
+  les deux ont la même luminance : la barre de répartition garde donc un ordre fixe et des étiquettes.
 - **Barre de répartition du bilan de la semaine** : la répartition du temps de course, un segment plein
   par niveau, avec un court fondu à chaque jonction.
   Pas de dégradé continu, qui ne laisserait plus lire les proportions.
 - **Statuts : des icônes au trait, sans pastille.** Le mot s'affiche au survol et au focus, et il est
   toujours lu par les lecteurs d'écran. À faire : aucune icône. Pour les trois autres, une même logique :
-  coche citron `#C6F432` (fait), flèches orange `#FF9F43` (modifié), croix rouge `#FF4D6A` (non faite).
-  La forme suffit à les distinguer, y compris pour les daltoniens. Une séance non faite a aussi son prévu barré.
-- **Pas de mode clair en V1.** Il sera à prévoir pour le mobile, avec un accent plus foncé : le citron
-  ne fonctionne pas sur fond blanc.
+  coche (fait), flèches orange (modifié), croix rouge (non faite). La forme suffit à les distinguer,
+  y compris pour les daltoniens. Une séance non faite a aussi son prévu barré.
+
+  | Statut | Thème sombre | Thème clair |
+  |---|---|---|
+  | Fait | `#C6F432` | `#4F6B00` |
+  | Modifié | `#FF9F43` | `#B4530A` |
+  | Non faite | `#FF5A72` | `#C42340` |
+
+  Ces couleurs servent aux icônes (3:1 minimum). Le modifié du thème clair (`#B4530A`, 4,45:1 sur la crème)
+  ne doit pas servir de couleur de petit texte.
 
 ## Typographie
 
@@ -131,6 +204,7 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 - **Le couloir du jour s'allume** : deux traits citron à gauche et à droite, sans bord en haut ni en bas,
   et une légère lueur citron. Traits et lueur apparaissent en fondu dans l'en-tête et s'éteignent en fondu
   sur la dernière ligne : le couloir n'a ni début ni fin. Les traits sont pleins là où sont les séances.
+  En thème clair, les traits sont en citron encre et la lueur devient une teinte citron légère.
 - **Icônes au trait** de 1,6 px, bouts arrondis : jeu Lucide de shadcn/ui, réglé à `strokeWidth={1.6}`
   (2 px par défaut).
   Exception : le croissant de lune plein du jour de repos, c'est-à-dire un jour sans aucun créneau coché.
@@ -139,8 +213,35 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 ## Mouvement
 
 - **Court** : entre 160 et 520 ms, en ralentissant à l'arrivée (ease-out).
-- **De gauche à droite** : les éléments apparaissent dans le sens de lecture d'une semaine.
 - **Utile** : une animation fait apparaître ou confirme. Jamais de boucle décorative.
+- **Une seule entrée, dans le sens de lecture.** Tout entre avec le même mouvement, sauf les barres, qui se
+  remplissent, et le couloir du jour, qui s'allume : un glissement de 12 px depuis la gauche, un fondu et un
+  léger flou de 4 px qui se dissipe, en 520 ms (`cubic-bezier(.16, 1, .3, 1)`). L'ordre suit la lecture d'une
+  semaine :
+  1. l'en-tête ;
+  2. les en-têtes de jour, de gauche à droite, à 55 ms d'écart ;
+  3. les cartes, cases vides et jours de repos, en diagonale : 55 ms d'écart par jour et 60 ms par ligne ;
+  4. les tuiles du bilan, une par une ;
+  5. le couloir du jour, qui s'allume en fondu une fois les cartes en place ;
+  6. les barres (volume du jour, répartition), qui se remplissent en dernier.
+
+  La séquence complète dure environ 1,6 s.
+- **Une animation terminée ne fige pas l'élément dans son état final**, pour ne pas bloquer les effets de
+  survol (une carte survolée se soulève de 2 px).
+- **Les mouvements réduits sont respectés** : si le système le demande, toutes les animations sont coupées.
+
+## Accessibilité
+
+Cible : **WCAG 2.2, niveau AA** (voir [ARCHITECTURE.md](ARCHITECTURE.md)). Pour l'identité visuelle :
+
+- **Contraste** : au moins 4,5:1 pour le texte de taille normale, 3:1 pour le grand texte (24 px et plus,
+  ou 19 px en gras) et pour les éléments d'interface, dont le contour des champs (Bordure de champ).
+  Chaque couleur de texte est vérifiée sur chacune des surfaces où elle apparaît, dans les deux thèmes.
+- **Jamais la couleur seule** : un statut a sa forme et son mot, un niveau a son nom.
+- **Le focus clavier est toujours visible** : un contour net de 2 px, décalé de l'élément, en citron sur le
+  thème sombre et en bleu nuit sur le thème clair.
+- **Cibles d'au moins 24 × 24 px** pour tout élément cliquable (44 × 44 px visés sur mobile).
+- **Les mouvements réduits sont respectés** (voir Mouvement).
 
 ## Ton
 

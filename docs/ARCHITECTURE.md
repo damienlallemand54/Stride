@@ -10,6 +10,27 @@ Pas de lancers, pas de sauts.
 - **Plus tard : une app mobile** (iPhone d'abord), puis un usage multi-utilisateurs
   (entraîneurs et athlètes).
 - **Pas d'import d'historique** (Excel) et pas d'intégration externe (Strava, Coros) prévue pour l'instant.
+- **Pas de commercialisation prévue, mais la porte reste ouverte** : les choix techniques ne doivent pas
+  la fermer.
+- **Accessibilité : WCAG 2.2, niveau AA.** Elle englobe les WCAG 2.1 AA, sur lesquelles reposent la norme
+  européenne EN 301 549 et le RGAA. Si Stride était un jour vendu à des particuliers, l'European Accessibility
+  Act pourrait s'appliquer, au moins au parcours d'achat ; les microentreprises qui fournissent des services
+  (moins de 10 personnes et moins de 2 M€ de chiffre d'affaires ou de bilan) en sont exemptées. À vérifier
+  le moment venu. Les règles visuelles sont dans [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
+- **RGPD : les données d'entraînement sont traitées comme des données de santé.** La fréquence cardiaque,
+  et les blessures ou douleurs notées en commentaire, peuvent en relever, et le RGPD les classe parmi les
+  données sensibles. Conséquences retenues dès la conception :
+  - hébergement de l'API, de la base et des sauvegardes dans l'Union européenne ;
+  - aucun traceur ni outil d'analyse tiers, et aucune ressource chargée depuis un domaine tiers sans raison
+    (les polices sont servies par l'app) ;
+  - export et suppression des données à la demande de l'utilisateur ;
+  - aucune donnée d'entraînement dans les logs.
+
+  Le RGPD s'applique dès que l'app traite les données d'une autre personne que le développeur, même
+  gratuitement (une bêta, un entraîneur et ses athlètes). Avant d'ouvrir l'app à d'autres utilisateurs :
+  consentement explicite, registre des traitements et probablement une analyse d'impact, à vérifier avec les
+  recommandations de la CNIL ou un conseil. Ces formalités ne s'imposent pas tant que le développeur est le
+  seul utilisateur ; les conséquences ci-dessus, elles, guident déjà la conception.
 
 Conséquence structurante : **l'API est le centre du système**. Le web et le mobile n'en sont que des clients.
 
@@ -31,7 +52,7 @@ Conséquence structurante : **l'API est le centre du système**. Le web et le mo
 | Monorepo | pnpm workspaces (Turborepo si besoin plus tard) |
 | Auth (plus tard) | Tokens JWT + refresh token (ASP.NET Identity ou fournisseur externe) |
 | Hébergement front | Cloudflare Pages |
-| Hébergement API et BDD | À décider (local pour l'instant) |
+| Hébergement API et BDD | À décider, dans l'Union européenne (local pour l'instant) |
 | CI (plus tard) | GitHub Actions |
 
 ## Architecture back-end
@@ -96,8 +117,8 @@ tests/
   - La chaîne de connexion se trouve dans les user-secrets .NET ou dans un `.env` non commité.
   - Sauvegarder régulièrement avec `pg_dump` dès qu'il y a de vraies données.
 - **Plus tard, la base passera en prod sur un serveur externe** (à décider) :
-  - Option A : un Postgres managé (Neon, Azure Database for PostgreSQL, Render…).
-  - Option B : un VPS (Hetzner, OVH, Scaleway) avec le même `docker compose`.
+  - Option A : un Postgres managé, dans une région de l'UE (Neon, Azure Database for PostgreSQL, Render…).
+  - Option B : un VPS dans l'UE (Hetzner, OVH, Scaleway) avec le même `docker compose`.
   - Seule la chaîne de connexion change, le code reste le même.
 
 ## Front-end web
@@ -136,8 +157,11 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
   à utiliser dans la `font-family` du thème Tailwind.
 - **Le logotype est un SVG**, pas du texte : le Barlow Condensed 800 italique, qui ne sert qu'à lui,
   n'est donc pas chargé.
-- **Mode sombre uniquement en V1.** Un mode clair sera à prévoir pour le mobile, comme le dit
-  [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
+- **Thème sombre uniquement en V1.** Un thème clair, sur fond crème, est prévu pour le mobile : il est décrit
+  dans [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
+- **Couleurs sémantiques dès la V1.** Chaque couleur est nommée par son rôle (fond, surface, texte, accent,
+  niveaux…), en variables CSS, comme le fait déjà shadcn/ui (`--background`, `--primary`…). Les composants
+  n'utilisent que ces rôles, jamais une couleur en dur : le thème clair ne sera qu'une seconde palette.
 - **Les maquettes précèdent le code** : une direction visuelle (couleurs, typographie, ambiance), puis chaque
   écran, validés avant d'être développés.
 - Chaque incrément front inclut ses **finitions** : états de chargement, transitions, survol, responsive.
@@ -196,8 +220,8 @@ une file de synchronisation, et recalculer les bilans sur le téléphone dupliqu
 
 ## Décisions encore ouvertes
 
-- [ ] Hébergement de l'API (Render, Railway, Fly.io, Azure App Service, VPS…)
-- [ ] Hébergement de la base de prod (managé ou VPS)
+- [ ] Hébergement de l'API, dans l'UE (Scaleway, OVH, Hetzner, région européenne d'Azure ou de Fly.io…)
+- [ ] Hébergement de la base de prod, dans l'UE (managé ou VPS)
 - [ ] Fournisseur d'authentification
 - [ ] Bibliothèque de calendrier et de graphiques
 - [ ] Moment du passage à une PWA ou à Expo
@@ -206,10 +230,14 @@ une file de synchronisation, et recalculer les bilans sur le téléphone dupliqu
       borne (le RPE de 1 à 10) figure dans le contrat, elle doit aussi être déclarée sur les objets de requête
       de `Api/` (attributs comme `[Range]`), en plus de la règle du domaine. Les types doivent être générés
       dans des fichiers séparés des hooks, pour que `shared` puisse les importer sans dépendre de React.
-- [ ] Préparation du futur mode clair : variables de couleur sémantiques dès la V1, ou non
 - [ ] Persistance du cache hors ligne sur mobile : bibliothèque et stockage, durée de rétention, effacement
       à la déconnexion, détection du réseau (par exemple `@react-native-community/netinfo`). Les réglages par
       défaut ne conviennent pas : le cache persisté est jeté après 24 h (`maxAge`, qui doit rester inférieur
       ou égal à `gcTime`), et les écritures en pause sont persistées puis rejouées, même après un redémarrage.
       Piste : `networkMode: 'always'` sur les écritures, qui échouent alors tout de suite, et ne pas persister
-      les écritures.
+      les écritures. Ces données de santé stockées sur le téléphone doivent être chiffrées.
+- [ ] RGPD, avant d'ouvrir l'app à d'autres utilisateurs : certification HDS (a priori non requise, faute d'activité
+      de soin, à confirmer ; elle pèse sur le choix de l'hébergeur), durées de conservation (sauvegardes
+      comprises), chiffrement au repos de la base et des sauvegardes, contrats avec les sous-traitants
+      (art. 28, Cloudflare compris pour le front), mineurs (moins de 15 ans en France : consentement
+      parental, probable avec les entraîneurs)
