@@ -107,16 +107,15 @@ tests/
 - TanStack Query gère les appels API et le cache. Il fonctionne aussi en React Native.
 - **Les règles métier vivent dans l'API .NET, et elle fait foi.** Elle les applique et renvoie les valeurs
   calculées (allure, charge, bilans) ; les clients les affichent.
-- **Exception bornée à la règle « une règle métier vit à un seul endroit »** : pour le confort de saisie,
-  le client peut refléter les contraintes exposées par le contrat OpenAPI (champs requis, bornes comme le RPE
-  de 1 à 10) et des calculs triviaux d'aperçu (l'allure). Rien d'autre. L'API reste seule juge et valide
-  toujours ce qu'elle reçoit. Des schémas zod générés depuis le contrat éviteraient de recopier les bornes
-  (voir les décisions encore ouvertes).
-- Ces règles valent pour tous les clients, le web comme le mobile.
+- **Exception bornée à la règle « une règle métier vit à un seul endroit »** (CLAUDE.md §7) : pour le confort
+  de saisie, le client peut refléter les contraintes exposées par le contrat OpenAPI (champs requis, bornes
+  comme le RPE de 1 à 10) et des calculs triviaux d'aperçu (l'allure). Rien d'autre. L'API reste seule juge
+  et valide toujours ce qu'elle reçoit. Des schémas zod générés depuis le contrat éviteraient de recopier
+  les bornes (voir les décisions encore ouvertes).
 - **Aucune logique métier dans les composants d'interface.** Les composants affichent et relaient les actions.
   La logique d'interface (formatage des allures et des durées, aperçus de saisie) va dans des modules de
-  `apps/web`, en TypeScript pur (sans React, sans DOM ni React Native), et passe dans le package `shared`
-  quand le mobile en a besoin.
+  `apps/web` (ou `apps/mobile`), en TypeScript pur (sans React, ni DOM, ni React Native), et passe dans le
+  package `shared` quand le web et le mobile en ont besoin tous les deux.
 - **Sens des dépendances** : `shared` importe seulement les types générés dans `api-client` (`import type`),
   jamais ses hooks, qui dépendent de React ; `api-client` n'importe jamais `shared`.
 - L'URL de l'API est fournie par la variable `VITE_API_URL` (une valeur pour le dev, une pour la prod).
@@ -160,12 +159,13 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
 | **React Native + Expo** | ✅ **Retenu** : du vrai natif, du code et des types partagés avec le web, une publication iOS simplifiée |
 | .NET MAUI / Flutter | Écarté : une deuxième stack, sans partage de code avec le front React |
 
-Les règles sur les règles métier et la logique d'interface (section Front-end web) valent aussi pour le mobile.
+Ce que dit la section Front-end web sur les règles métier et la logique d'interface vaut aussi pour le mobile.
 
 Première version mobile : **consultation hors ligne, saisie connectée.**
 
 - Le cache de TanStack Query est gardé sur l'appareil. La semaine en cours et la suivante sont préchargées
-  à chaque connexion ; les semaines déjà consultées restent aussi disponibles.
+  à chaque ouverture de l'app et au retour du réseau ; les semaines déjà consultées restent aussi disponibles.
+  Une semaine jamais consultée indique qu'elle n'est pas disponible hors ligne.
 - Hors ligne, l'app le signale, avec l'ancienneté des données affichées, et **les actions de saisie sont
   désactivées**. Par défaut, TanStack Query met en pause une écriture lancée hors ligne et la rejoue au retour
   du réseau : ce comportement est à neutraliser, sinon on obtient une saisie hors ligne sans gestion de conflit.
@@ -202,7 +202,14 @@ une file de synchronisation, et recalculer les bilans sur le téléphone dupliqu
 - [ ] Bibliothèque de calendrier et de graphiques
 - [ ] Moment du passage à une PWA ou à Expo
 - [ ] Chargement des polices sur mobile, avec Expo
-- [ ] Validation des formulaires par des schémas zod générés par orval depuis le contrat OpenAPI
+- [ ] Validation des formulaires par des schémas zod générés par orval depuis le contrat OpenAPI. Pour qu'une
+      borne (le RPE de 1 à 10) figure dans le contrat, elle doit aussi être déclarée sur les objets de requête
+      de `Api/` (attributs comme `[Range]`), en plus de la règle du domaine. Les types doivent être générés
+      dans des fichiers séparés des hooks, pour que `shared` puisse les importer sans dépendre de React.
 - [ ] Préparation du futur mode clair : variables de couleur sémantiques dès la V1, ou non
 - [ ] Persistance du cache hors ligne sur mobile : bibliothèque et stockage, durée de rétention, effacement
-      à la déconnexion, détection du réseau (`@react-native-community/netinfo`)
+      à la déconnexion, détection du réseau (par exemple `@react-native-community/netinfo`). Les réglages par
+      défaut ne conviennent pas : le cache persisté est jeté après 24 h (`maxAge`, qui doit rester inférieur
+      ou égal à `gcTime`), et les écritures en pause sont persistées puis rejouées, même après un redémarrage.
+      Piste : `networkMode: 'always'` sur les écritures, qui échouent alors tout de suite, et ne pas persister
+      les écritures.
