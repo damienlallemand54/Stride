@@ -10,6 +10,22 @@ Pas de lancers, pas de sauts.
 - **Plus tard : une app mobile** (iPhone d'abord), puis un usage multi-utilisateurs
   (entraîneurs et athlètes).
 - **Pas d'import d'historique** (Excel) et pas d'intégration externe (Strava, Coros) prévue pour l'instant.
+- **Accessibilité : WCAG 2.2, niveau AA.** C'est la référence européenne, sur laquelle s'appuie le RGAA.
+  Pour une offre grand public, l'European Accessibility Act peut aussi s'appliquer, au moins au parcours
+  d'achat : à vérifier avant la commercialisation. Les règles visuelles sont dans
+  [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
+- **RGPD : les données d'entraînement sont traitées comme des données de santé.** Fréquence cardiaque, RPE
+  et blessures notées en relèvent probablement, et le RGPD les classe parmi les données sensibles.
+  Conséquences retenues dès la conception :
+  - hébergement de l'API, de la base et des sauvegardes dans l'Union européenne ;
+  - aucun traceur ni outil d'analyse tiers sans consentement, et aucune ressource chargée depuis un autre
+    domaine sans raison (les polices sont servies par l'app) ;
+  - export et suppression des données à la demande de l'utilisateur ;
+  - aucune donnée d'entraînement dans les logs.
+
+  Avant la commercialisation : consentement explicite, registre des traitements et probablement une analyse
+  d'impact, à vérifier avec les recommandations de la CNIL ou un conseil. Rien de tout ça ne s'impose tant
+  qu'il n'y a qu'un utilisateur, en local.
 
 Conséquence structurante : **l'API est le centre du système**. Le web et le mobile n'en sont que des clients.
 
@@ -31,7 +47,7 @@ Conséquence structurante : **l'API est le centre du système**. Le web et le mo
 | Monorepo | pnpm workspaces (Turborepo si besoin plus tard) |
 | Auth (plus tard) | Tokens JWT + refresh token (ASP.NET Identity ou fournisseur externe) |
 | Hébergement front | Cloudflare Pages |
-| Hébergement API et BDD | À décider (local pour l'instant) |
+| Hébergement API et BDD | À décider, dans l'Union européenne (local pour l'instant) |
 | CI (plus tard) | GitHub Actions |
 
 ## Architecture back-end
@@ -136,8 +152,11 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
   à utiliser dans la `font-family` du thème Tailwind.
 - **Le logotype est un SVG**, pas du texte : le Barlow Condensed 800 italique, qui ne sert qu'à lui,
   n'est donc pas chargé.
-- **Mode sombre uniquement en V1.** Un mode clair sera à prévoir pour le mobile, comme le dit
-  [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
+- **Mode sombre uniquement en V1.** Un mode clair, sur fond crème, est prévu pour le mobile : il est décrit
+  dans [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
+- **Couleurs sémantiques dès la V1.** Chaque couleur est nommée par son rôle (fond, surface, texte, accent,
+  niveaux…), en variables CSS, comme le fait déjà shadcn/ui (`--background`, `--primary`…). Les composants
+  n'utilisent que ces rôles, jamais une couleur en dur : le thème clair ne sera qu'une seconde palette.
 - **Les maquettes précèdent le code** : une direction visuelle (couleurs, typographie, ambiance), puis chaque
   écran, validés avant d'être développés.
 - Chaque incrément front inclut ses **finitions** : états de chargement, transitions, survol, responsive.
@@ -196,8 +215,8 @@ une file de synchronisation, et recalculer les bilans sur le téléphone dupliqu
 
 ## Décisions encore ouvertes
 
-- [ ] Hébergement de l'API (Render, Railway, Fly.io, Azure App Service, VPS…)
-- [ ] Hébergement de la base de prod (managé ou VPS)
+- [ ] Hébergement de l'API, dans l'UE (Scaleway, OVH, Hetzner, région européenne d'Azure ou de Fly.io…)
+- [ ] Hébergement de la base de prod, dans l'UE (managé ou VPS)
 - [ ] Fournisseur d'authentification
 - [ ] Bibliothèque de calendrier et de graphiques
 - [ ] Moment du passage à une PWA ou à Expo
@@ -206,7 +225,6 @@ une file de synchronisation, et recalculer les bilans sur le téléphone dupliqu
       borne (le RPE de 1 à 10) figure dans le contrat, elle doit aussi être déclarée sur les objets de requête
       de `Api/` (attributs comme `[Range]`), en plus de la règle du domaine. Les types doivent être générés
       dans des fichiers séparés des hooks, pour que `shared` puisse les importer sans dépendre de React.
-- [ ] Préparation du futur mode clair : variables de couleur sémantiques dès la V1, ou non
 - [ ] Persistance du cache hors ligne sur mobile : bibliothèque et stockage, durée de rétention, effacement
       à la déconnexion, détection du réseau (par exemple `@react-native-community/netinfo`). Les réglages par
       défaut ne conviennent pas : le cache persisté est jeté après 24 h (`maxAge`, qui doit rester inférieur
