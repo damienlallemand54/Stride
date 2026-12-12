@@ -87,7 +87,8 @@ Chaque fonctionnalité est détaillée ici juste avant d'être développée.
   kilométrage pour un sprinteur).
 - **Couleurs personnalisables** : un nuancier de teintes compatibles avec les statuts, pour changer
   la couleur d'un niveau.
-- **Application mobile.**
+- **Application mobile.** Sa première version ne fonctionnera pas hors ligne : la saisie demandera
+  une connexion.
 - **Import et synchronisation** : pas d'import d'un historique existant, pas de synchronisation
   avec une montre ou Strava.
 - **Sprint, haies et musculation** : pas de fonctionnalités propres (type de départ, haies, exercices

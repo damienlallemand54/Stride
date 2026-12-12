@@ -105,8 +105,13 @@ tests/
 - **Une SPA React + TypeScript avec Vite.** Next.js n'est pas nécessaire : un outil connecté n'a besoin
   ni de SEO ni de rendu serveur.
 - TanStack Query gère les appels API et le cache. Il fonctionne aussi en React Native.
-- **Règle d'or : aucune logique métier dans les composants d'interface.** Toute la logique va dans un
-  package `shared` en TypeScript pur, sans dépendance au DOM, pour qu'il soit réutilisable tel quel par le mobile.
+- **Les règles métier vivent dans le domaine .NET, et seulement là.** L'API les applique et renvoie les valeurs
+  calculées (allure, charge, bilans) ; les clients les affichent.
+- **Aucune logique dans les composants d'interface.** La logique d'interface commune au web et au mobile
+  (formatage, saisie rapide des répétitions, aperçus) va dans le package `shared`, en TypeScript pur, sans
+  dépendance au DOM. L'API revalide toujours ce qu'elle reçoit.
+- Ce partage tient tant que le mobile n'a pas de mode hors ligne : un mode hors ligne obligerait à faire tourner
+  des règles métier sur le téléphone.
 - L'URL de l'API est fournie par la variable `VITE_API_URL` (une valeur pour le dev, une pour la prod).
 - Tests avec **Vitest**, qualité du code avec **ESLint** et **Prettier**.
 
@@ -118,6 +123,12 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
   donc entièrement personnalisable), **Motion** pour les animations et les transitions.
 - Des composants animés de **Magic UI** ou d'**Aceternity UI** peuvent être repris au cas par cas, quand une
   maquette le demande. Chaque ajout est soumis à validation.
+- **Polices : Barlow Condensed et Inter, servies par l'appli elle-même avec Fontsource**
+  (`@fontsource-variable/inter`, `@fontsource/barlow-condensed` en 700, 800 et 800 italique).
+  Pas de Google Fonts en CDN : aucune requête vers un tiers (RGPD), et les polices restent disponibles hors ligne.
+  Pour le mobile, le chargement sera décidé avec Expo.
+- **Mode sombre uniquement en V1.** Le mode clair viendra avec le mobile ; la direction artistique est décrite
+  dans [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
 - **Les maquettes précèdent le code** : une direction visuelle (couleurs, typographie, ambiance), puis chaque
   écran, validés avant d'être développés.
 - Chaque incrément front inclut ses **finitions** : états de chargement, transitions, survol, responsive.
@@ -153,7 +164,7 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
     web/            -> React + Vite (Cloudflare Pages)
     mobile/         -> Expo (plus tard)
   packages/
-    shared/         -> types et logique métier, TypeScript pur
+    shared/         -> logique d'interface partagée par le web et le mobile, TypeScript pur
     api-client/     -> client d'API généré par orval (hooks TanStack Query), jamais modifié à la main
   api/              -> solution .NET (Api, Application, Domain, Infrastructure, tests)
   docker-compose.yml
