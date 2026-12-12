@@ -7,14 +7,14 @@
 <p align="center"><strong>Le carnet de piste.</strong></p>
 
 <p align="center">
-  Planifier et suivre son entraînement en course à pied : sprint, haies, demi-fond, route et cross.
+  Planifier et suivre son entraînement en athlétisme : sprint, haies, demi-fond, route et cross.
 </p>
 
 ---
 
 - **Planifier sa semaine** : les séances jour par jour, le matin, le midi ou le soir.
 - **Noter le réalisé** : durée, distance et fréquence cardiaque ; l'allure se calcule toute seule.
-- **Voir où on en est** : chaque séance est faite, modifiée ou non faite, d'un coup d'œil.
+- **Voir où on en est** : chaque séance est à faire, faite, modifiée ou non faite.
 - **Suivre son volume** : kilomètres, temps et charge d'entraînement, semaine après semaine.
 
 ## Où en est le projet
@@ -22,7 +22,7 @@
 En conception. La spécification, les choix techniques et l'identité visuelle sont posés ;
 le développement de la première version n'a pas encore commencé.
 
-La première version est une application web. Une application mobile viendra ensuite.
+La première version est une application web. Une application mobile est prévue plus tard.
 
 ## Documentation
 
