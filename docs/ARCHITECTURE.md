@@ -153,7 +153,9 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
 | **React Native + Expo** | ✅ **Retenu** : du vrai natif, du code et des types partagés avec le web, une publication iOS simplifiée |
 | .NET MAUI / Flutter | Écarté : une deuxième stack, sans partage de code avec le front React |
 
-Un cache en lecture seule ne change rien à la répartition des règles métier. Une saisie hors ligne demanderait
+Première version mobile : **consultation hors ligne, saisie connectée.** Le cache de TanStack Query est gardé
+sur l'appareil, et l'app affiche les dernières données reçues, en signalant qu'elle est hors ligne.
+Ce cache en lecture seule ne change rien à la répartition des règles métier. Une saisie hors ligne demanderait
 une file de synchronisation, et recalculer les bilans sur le téléphone dupliquerait des règles métier de l'API.
 
 ## Authentification (plus tard)
