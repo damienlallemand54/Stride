@@ -1,9 +1,21 @@
-# Stride
+<p align="center">
+  <img src="docs/assets/stride-icon.svg" alt="Stride" width="96">
+</p>
 
-Un outil pour planifier et suivre son entraînement en course à pied : sprint, haies, demi-fond, route et cross.
+<h1 align="center">Stride</h1>
 
-On y prépare ses séances semaine après semaine, on note ce qui a réellement été fait, et on suit son volume
-d'entraînement dans le temps. L'objectif : saisir vite, et lire une semaine d'entraînement d'un coup d'œil.
+<p align="center"><strong>Le carnet de piste.</strong></p>
+
+<p align="center">
+  Planifier et suivre son entraînement en course à pied : sprint, haies, demi-fond, route et cross.
+</p>
+
+---
+
+- **Planifier sa semaine** : les séances jour par jour, le matin, le midi ou le soir.
+- **Noter le réalisé** : durée, distance et fréquence cardiaque ; l'allure se calcule toute seule.
+- **Voir où on en est** : chaque séance est faite, modifiée ou non faite, d'un coup d'œil.
+- **Suivre son volume** : kilomètres, temps et charge d'entraînement, semaine après semaine.
 
 ## Où en est le projet
 
