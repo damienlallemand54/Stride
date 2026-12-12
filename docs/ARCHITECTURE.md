@@ -105,8 +105,19 @@ tests/
 - **Une SPA React + TypeScript avec Vite.** Next.js n'est pas nécessaire : un outil connecté n'a besoin
   ni de SEO ni de rendu serveur.
 - TanStack Query gère les appels API et le cache. Il fonctionne aussi en React Native.
-- **Règle d'or : aucune logique métier dans les composants d'interface.** Toute la logique va dans un
-  package `shared` en TypeScript pur, sans dépendance au DOM, pour qu'il soit réutilisable tel quel par le mobile.
+- **Les règles métier vivent dans l'API .NET, et elle fait foi.** Elle les applique et renvoie les valeurs
+  calculées (allure, charge, bilans) ; les clients les affichent.
+- **Exception bornée à la règle « une règle métier vit à un seul endroit »** (CLAUDE.md §7) : pour le confort
+  de saisie, le client peut refléter les contraintes exposées par le contrat OpenAPI (champs requis, bornes
+  comme le RPE de 1 à 10) et des calculs triviaux d'aperçu (l'allure). Rien d'autre. L'API reste seule juge
+  et valide toujours ce qu'elle reçoit. Des schémas zod générés depuis le contrat éviteraient de recopier
+  les bornes (voir les décisions encore ouvertes).
+- **Aucune logique métier dans les composants d'interface.** Les composants affichent et relaient les actions.
+  La logique d'interface (formatage des allures et des durées, aperçus de saisie) va dans des modules de
+  `apps/web` (ou `apps/mobile`), en TypeScript pur (sans React, ni DOM, ni React Native), et passe dans le
+  package `shared` quand le web et le mobile en ont besoin tous les deux.
+- **Sens des dépendances** : `shared` importe seulement les types générés dans `api-client` (`import type`),
+  jamais ses hooks, qui dépendent de React ; `api-client` n'importe jamais `shared`.
 - L'URL de l'API est fournie par la variable `VITE_API_URL` (une valeur pour le dev, une pour la prod).
 - Tests avec **Vitest**, qualité du code avec **ESLint** et **Prettier**.
 
@@ -118,6 +129,15 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
   donc entièrement personnalisable), **Motion** pour les animations et les transitions.
 - Des composants animés de **Magic UI** ou d'**Aceternity UI** peuvent être repris au cas par cas, quand une
   maquette le demande. Chaque ajout est soumis à validation.
+- **Polices : Barlow Condensed et Inter, servies par l'app elle-même avec Fontsource**
+  (`@fontsource-variable/inter`, `@fontsource/barlow-condensed` en 700 et 800). Pas de Google Fonts en CDN :
+  aucune requête vers un autre domaine (RGPD), une version figée par le lockfile, et le développement
+  reste possible sans Internet. Attention : Fontsource nomme la police variable « Inter Variable », nom
+  à utiliser dans la `font-family` du thème Tailwind.
+- **Le logotype est un SVG**, pas du texte : le Barlow Condensed 800 italique, qui ne sert qu'à lui,
+  n'est donc pas chargé.
+- **Mode sombre uniquement en V1.** Un mode clair sera à prévoir pour le mobile, comme le dit
+  [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
 - **Les maquettes précèdent le code** : une direction visuelle (couleurs, typographie, ambiance), puis chaque
   écran, validés avant d'être développés.
 - Chaque incrément front inclut ses **finitions** : états de chargement, transitions, survol, responsive.
@@ -139,6 +159,20 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
 | **React Native + Expo** | ✅ **Retenu** : du vrai natif, du code et des types partagés avec le web, une publication iOS simplifiée |
 | .NET MAUI / Flutter | Écarté : une deuxième stack, sans partage de code avec le front React |
 
+Ce que dit la section Front-end web sur les règles métier et la logique d'interface vaut aussi pour le mobile.
+
+Première version mobile : **consultation hors ligne, saisie connectée.**
+
+- Le cache de TanStack Query est gardé sur l'appareil. La semaine en cours et la suivante sont préchargées
+  à chaque ouverture de l'app et au retour du réseau ; les semaines déjà consultées restent aussi disponibles.
+  Une semaine jamais consultée indique qu'elle n'est pas disponible hors ligne.
+- Hors ligne, l'app le signale, avec l'ancienneté des données affichées, et **les actions de saisie sont
+  désactivées**. Par défaut, TanStack Query met en pause une écriture lancée hors ligne et la rejoue au retour
+  du réseau : ce comportement est à neutraliser, sinon on obtient une saisie hors ligne sans gestion de conflit.
+
+Ce cache en lecture seule ne change rien à la répartition des règles métier. Une saisie hors ligne demanderait
+une file de synchronisation, et recalculer les bilans sur le téléphone dupliquerait des règles métier de l'API.
+
 ## Authentification (plus tard)
 
 - Elle n'est pas nécessaire tant qu'il n'y a qu'un seul utilisateur.
@@ -153,7 +187,7 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
     web/            -> React + Vite (Cloudflare Pages)
     mobile/         -> Expo (plus tard)
   packages/
-    shared/         -> types et logique métier, TypeScript pur
+    shared/         -> logique d'interface partagée par le web et le mobile, TypeScript pur
     api-client/     -> client d'API généré par orval (hooks TanStack Query), jamais modifié à la main
   api/              -> solution .NET (Api, Application, Domain, Infrastructure, tests)
   docker-compose.yml
@@ -167,3 +201,15 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
 - [ ] Fournisseur d'authentification
 - [ ] Bibliothèque de calendrier et de graphiques
 - [ ] Moment du passage à une PWA ou à Expo
+- [ ] Chargement des polices sur mobile, avec Expo
+- [ ] Validation des formulaires par des schémas zod générés par orval depuis le contrat OpenAPI. Pour qu'une
+      borne (le RPE de 1 à 10) figure dans le contrat, elle doit aussi être déclarée sur les objets de requête
+      de `Api/` (attributs comme `[Range]`), en plus de la règle du domaine. Les types doivent être générés
+      dans des fichiers séparés des hooks, pour que `shared` puisse les importer sans dépendre de React.
+- [ ] Préparation du futur mode clair : variables de couleur sémantiques dès la V1, ou non
+- [ ] Persistance du cache hors ligne sur mobile : bibliothèque et stockage, durée de rétention, effacement
+      à la déconnexion, détection du réseau (par exemple `@react-native-community/netinfo`). Les réglages par
+      défaut ne conviennent pas : le cache persisté est jeté après 24 h (`maxAge`, qui doit rester inférieur
+      ou égal à `gcTime`), et les écritures en pause sont persistées puis rejouées, même après un redémarrage.
+      Piste : `networkMode: 'always'` sur les écritures, qui échouent alors tout de suite, et ne pas persister
+      les écritures.
