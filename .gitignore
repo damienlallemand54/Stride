@@ -593,3 +593,6 @@ vite.config.ts.timestamp-*
 
 # Personal Claude Code settings (the shared .claude/settings.json stays versioned).
 .claude/settings.local.json
+
+# Personal session handoff notes, kept local.
+/docs/notes de sessions/
