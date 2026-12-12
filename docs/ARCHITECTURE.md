@@ -10,22 +10,27 @@ Pas de lancers, pas de sauts.
 - **Plus tard : une app mobile** (iPhone d'abord), puis un usage multi-utilisateurs
   (entraîneurs et athlètes).
 - **Pas d'import d'historique** (Excel) et pas d'intégration externe (Strava, Coros) prévue pour l'instant.
-- **Accessibilité : WCAG 2.2, niveau AA.** C'est la référence européenne, sur laquelle s'appuie le RGAA.
-  Pour une offre grand public, l'European Accessibility Act peut aussi s'appliquer, au moins au parcours
-  d'achat : à vérifier avant la commercialisation. Les règles visuelles sont dans
-  [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
-- **RGPD : les données d'entraînement sont traitées comme des données de santé.** Fréquence cardiaque, RPE
-  et blessures notées en relèvent probablement, et le RGPD les classe parmi les données sensibles.
-  Conséquences retenues dès la conception :
+- **Pas de commercialisation prévue, mais la porte reste ouverte** : les choix techniques ne doivent pas
+  la fermer.
+- **Accessibilité : WCAG 2.2, niveau AA.** Elle englobe les WCAG 2.1 AA, sur lesquelles reposent la norme
+  européenne EN 301 549 et le RGAA. Si Stride était un jour vendu à des particuliers, l'European Accessibility
+  Act pourrait s'appliquer, au moins au parcours d'achat ; les microentreprises qui fournissent des services
+  (moins de 10 personnes et moins de 2 M€ de chiffre d'affaires ou de bilan) en sont exemptées. À vérifier
+  le moment venu. Les règles visuelles sont dans [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
+- **RGPD : les données d'entraînement sont traitées comme des données de santé.** La fréquence cardiaque,
+  et les blessures ou douleurs notées en commentaire, peuvent en relever, et le RGPD les classe parmi les
+  données sensibles. Conséquences retenues dès la conception :
   - hébergement de l'API, de la base et des sauvegardes dans l'Union européenne ;
-  - aucun traceur ni outil d'analyse tiers sans consentement, et aucune ressource chargée depuis un autre
-    domaine sans raison (les polices sont servies par l'app) ;
+  - aucun traceur ni outil d'analyse tiers, et aucune ressource chargée depuis un domaine tiers sans raison
+    (les polices sont servies par l'app) ;
   - export et suppression des données à la demande de l'utilisateur ;
   - aucune donnée d'entraînement dans les logs.
 
-  Avant la commercialisation : consentement explicite, registre des traitements et probablement une analyse
-  d'impact, à vérifier avec les recommandations de la CNIL ou un conseil. Rien de tout ça ne s'impose tant
-  qu'il n'y a qu'un utilisateur, en local.
+  Le RGPD s'applique dès que l'app traite les données d'une autre personne que le développeur, même
+  gratuitement (une bêta, un entraîneur et ses athlètes). Avant d'ouvrir l'app à d'autres utilisateurs :
+  consentement explicite, registre des traitements et probablement une analyse d'impact, à vérifier avec les
+  recommandations de la CNIL ou un conseil. Ces formalités ne s'imposent pas tant que le développeur est le
+  seul utilisateur ; les conséquences ci-dessus, elles, guident déjà la conception.
 
 Conséquence structurante : **l'API est le centre du système**. Le web et le mobile n'en sont que des clients.
 
@@ -112,8 +117,8 @@ tests/
   - La chaîne de connexion se trouve dans les user-secrets .NET ou dans un `.env` non commité.
   - Sauvegarder régulièrement avec `pg_dump` dès qu'il y a de vraies données.
 - **Plus tard, la base passera en prod sur un serveur externe** (à décider) :
-  - Option A : un Postgres managé (Neon, Azure Database for PostgreSQL, Render…).
-  - Option B : un VPS (Hetzner, OVH, Scaleway) avec le même `docker compose`.
+  - Option A : un Postgres managé, dans une région de l'UE (Neon, Azure Database for PostgreSQL, Render…).
+  - Option B : un VPS dans l'UE (Hetzner, OVH, Scaleway) avec le même `docker compose`.
   - Seule la chaîne de connexion change, le code reste le même.
 
 ## Front-end web
@@ -152,7 +157,7 @@ L'interface est une priorité : elle doit être moderne, très soignée et agré
   à utiliser dans la `font-family` du thème Tailwind.
 - **Le logotype est un SVG**, pas du texte : le Barlow Condensed 800 italique, qui ne sert qu'à lui,
   n'est donc pas chargé.
-- **Mode sombre uniquement en V1.** Un mode clair, sur fond crème, est prévu pour le mobile : il est décrit
+- **Thème sombre uniquement en V1.** Un thème clair, sur fond crème, est prévu pour le mobile : il est décrit
   dans [DIRECTIONARTISTIQUE.md](DIRECTIONARTISTIQUE.md).
 - **Couleurs sémantiques dès la V1.** Chaque couleur est nommée par son rôle (fond, surface, texte, accent,
   niveaux…), en variables CSS, comme le fait déjà shadcn/ui (`--background`, `--primary`…). Les composants
@@ -230,4 +235,8 @@ une file de synchronisation, et recalculer les bilans sur le téléphone dupliqu
       défaut ne conviennent pas : le cache persisté est jeté après 24 h (`maxAge`, qui doit rester inférieur
       ou égal à `gcTime`), et les écritures en pause sont persistées puis rejouées, même après un redémarrage.
       Piste : `networkMode: 'always'` sur les écritures, qui échouent alors tout de suite, et ne pas persister
-      les écritures.
+      les écritures. Ces données de santé stockées sur le téléphone doivent être chiffrées.
+- [ ] RGPD, avant d'ouvrir l'app à d'autres utilisateurs : certification HDS (a priori non requise, faute d'activité
+      de soin, à confirmer ; elle pèse sur le choix de l'hébergeur), durées de conservation (sauvegardes
+      comprises), chiffrement, contrats avec les sous-traitants (art. 28, Cloudflare compris pour le front),
+      mineurs (moins de 15 ans en France : consentement parental, probable avec les entraîneurs)

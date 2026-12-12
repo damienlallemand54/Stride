@@ -1,6 +1,6 @@
 # Direction artistique
 
-L'identité visuelle de Stride : logo, couleurs, typographie, formes, mouvement et ton.
+L'identité visuelle de Stride : logo, couleurs, typographie, formes, mouvement, accessibilité et ton.
 Les choix techniques de l'interface (Tailwind CSS, shadcn/ui, Motion) sont dans [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Ce document se suffit à lui-même. Les planches visuelles qui l'illustrent sont dans un tableau de design
@@ -64,7 +64,7 @@ Dans une icône d'appli, le symbole occupe environ 72 % de la tuile (60 % dans l
 ## Couleurs
 
 **Un trio : citron, bleu nuit, crème.** Le couple citron et bleu nuit est la signature de Stride, dans les
-deux thèmes ; seuls leurs rôles changent.
+deux thèmes ; ils échangent leurs rôles d'un thème à l'autre.
 
 | Couleur | Valeur | Rôle |
 |---|---|---|
@@ -78,8 +78,10 @@ deux thèmes ; seuls leurs rôles changent.
 - le marquage d'aujourd'hui ;
 - la coche des séances faites, **toujours en trait, jamais en pastille pleine**.
 
+Seule exception, imposée par l'accessibilité : le contour du focus clavier, en citron sur le thème sombre.
+
 **En thème clair, le citron n'est qu'un aplat** : le bouton principal, avec son texte en bleu nuit, et la
-teinte légère du couloir du jour. Pour un texte ou un trait fin (coche, numéro du jour, titre d'accent),
+teinte légère du couloir du jour. Pour un texte ou un trait fin (coche, numéro du jour),
 on utilise le **citron encre** `#4F6B00` : le citron pur est illisible sur fond clair.
 
 ### Couleurs sémantiques
@@ -87,26 +89,51 @@ on utilise le **citron encre** `#4F6B00` : le citron pur est illisible sur fond 
 Chaque couleur est nommée par son rôle, et chaque thème donne une valeur à chaque rôle. Le code n'utilise
 que les rôles : changer de thème revient à changer de palette.
 
-| Rôle | Thème sombre | Thème clair |
-|---|---|---|
-| Fond | `#0D1424` | `#F5F1E8` |
-| Surface (cartes, panneaux) | `#151E33` | `#FFFDF8` |
-| Surface haute (carte du jour) | `#1D2840` | `#FFFFFF` |
-| Surface en retrait (séance non faite) | `#111A2C` | `#F9F6EF` |
-| Bordure | `#222D45` | `#E5DFD2` |
-| Texte | `#F3F5FA` | `#0D1424` |
-| Texte doux | `#C5CDDB` | `#363F55` |
-| Texte secondaire | `#97A2B6` | `#5E677B` |
-| Texte discret | `#8591A8` | `#646C80` |
-| Grands chiffres atténués (jours passés) | `#5F6B84` | `#857E70` |
-| Accent en aplat | `#C6F432` | `#C6F432` |
-| Texte sur l'accent | `#0D1424` | `#0D1424` |
-| Accent en texte ou en trait | `#C6F432` | `#4F6B00` |
+| Rôle | Usage | Thème sombre | Thème clair |
+|---|---|---|---|
+| Fond (`--bg`) | Fond de l'app | `#0D1424` | `#F5F1E8` |
+| Surface (`--surface`) | Cartes et panneaux | `#151E33` | `#FFFDF8` |
+| Surface haute (`--surface-raised`) | Carte du jour | `#1D2840` | `#FFFFFF` |
+| Surface en retrait (`--surface-sunken`) | Séance non faite | `#111A2C` | `#F9F6EF` |
+| Surface au survol (`--surface-hover`) | Carte survolée | `#1A243B` | `#FFFFFF` |
+| Bordure (`--border`) | Bordures de 1 px, décoratives (cartes, panneaux) | `#222D45` | `#E5DFD2` |
+| Bordure appuyée (`--border-strong`) | Contour des boutons secondaires | `#2C3852` | `#D6CFBF` |
+| Bordure au survol (`--border-hover`) | Carte ou case survolée | `#3A4864` | `#BDB5A3` |
+| Bordure de champ (`--border-input`) | Contour des champs de saisie (3:1 minimum) | `#64748F` | `#88816F` |
+| Bordure du jour (`--border-today`) | Contour de la carte du jour | `#34415C` | `#CFC7B5` |
+| Séparateur (`--divider`) | Filets internes des cartes, boutons de navigation | `#253049` | `#EEE9DE` |
+| Couloir (`--lane`) | Lignes entre les colonnes de la semaine | `#1A2338` | `#E9E3D7` |
+| Créneau au survol (`--pip-hover`) | Bouton de créneau survolé, fond des barres | `#1C2640` | `#EDE8DC` |
+| Rail au survol (`--rail-hover`) | Icône du rail survolée | `#172036` | `#ECE7DB` |
+| Fond du bilan (`--summary-bg`) | Bloc bilan de la semaine | `#111B26` | `#FDFCF4` |
+| Filet du bilan (`--summary-line`) | Séparateurs du bilan | `#1C2A2C` | `#E8E4D3` |
+| Bordure du bilan (`--summary-border`) | Contour du bilan | `#243631` | `#DCD8C2` |
+| Texte (`--text`) | Texte principal, titres, valeurs | `#F3F5FA` | `#0D1424` |
+| Texte doux (`--text-soft`) | Texte courant, km du jour | `#C5CDDB` | `#363F55` |
+| Texte secondaire (`--text-muted`) | Légendes, étiquettes, détails | `#97A2B6` | `#5E677B` |
+| Grands chiffres atténués (`--text-dim`) | Numéros des jours passés, jamais sur la surface haute | `#5F6B84` | `#857E70` |
+| Barre de volume (`--volume`) | Km du jour sous le numéro | `#E8ECF4` | `#0D1424` |
+| Bouton actif (`--pill-bg`) | Fond du créneau ou de la vue sélectionnés | `#F3F5FA` | `#0D1424` |
+| Texte du bouton actif (`--pill-fg`) | — | `#0D1424` | `#FFFDF8` |
+| Logo (`--logo`) | Symbole dans l'app | `#C6F432` | `#0D1424` |
+| Accent (`--accent`) | Aplat : action principale | `#C6F432` | `#C6F432` |
+| Texte sur l'accent (`--on-accent`) | — | `#0D1424` | `#0D1424` |
+| Accent encre (`--accent-ink`) | Texte et trait : coche, numéro du jour, titre du bilan | `#C6F432` | `#4F6B00` |
+| Accent encre au survol (`--accent-ink-hover`) | Liens survolés | `#E2FF7A` | `#3E5500` |
+| Focus (`--focus`) | Contour du focus clavier | `#C6F432` | `#0D1424` |
+| Barre d'accent (`--accent-bar`) | Progression vers un objectif | `#C6F432` | `#4F6B00` |
+| Traits du couloir du jour (`--accent-line`) | — | `rgba(198,244,50,0.85)` | `rgba(79,107,0,0.7)` |
+| Lueur du couloir du jour (`--accent-wash`) | — | `rgba(198,244,50,0.06)` | `rgba(198,244,50,0.10)` |
+| Accent doux (`--accent-soft`) | Fond de l'icône active du rail | `rgba(198,244,50,0.12)` | `rgba(198,244,50,0.32)` |
+| Modifié (`--warning`) | Icône du statut modifié | `#FF9F43` | `#B4530A` |
+| Avertissement encre (`--warning-ink`) | Texte « À compléter » | `#FFB36B` | `#A84C08` |
+| Contour d'avertissement (`--warning-line`) | — | `rgba(255,159,67,0.45)` | `rgba(180,83,10,0.40)` |
+| Fond d'avertissement (`--warning-wash`) | — | `rgba(255,159,67,0.08)` | `rgba(180,83,10,0.06)` |
+| Non faite (`--danger`) | Icône du statut non faite | `#FF5A72` | `#C42340` |
 
-La liste complète des rôles (bordures de survol, couloirs, bilan…) et leurs valeurs vivent dans l'artboard
-« Stride — vue Semaine », qui bascule entre les deux thèmes. **La V1 n'a que le thème sombre**, mais le code
-utilise les couleurs sémantiques dès le départ : le thème clair, prévu pour le mobile, ne sera qu'une
-seconde palette.
+Les mêmes rôles sont appliqués dans l'artboard « Stride — vue Semaine », qui bascule entre les deux thèmes.
+**La V1 n'a que le thème sombre**, mais le code utilise les couleurs sémantiques dès le départ : le thème
+clair, prévu pour le mobile, ne sera qu'une seconde palette.
 
 - **La profondeur se fait par des surfaces plus claires**, pas par des ombres.
 - **Types de séance : une couleur par niveau d'intensité et d'impact musculaire**, pas une couleur par type.
@@ -122,7 +149,8 @@ seconde palette.
   Les teintes vont du froid au chaud quand l'intensité monte, sans aller jusqu'à l'orange ni au rouge,
   réservés aux statuts. Les couleurs des niveaux ne sont pas modifiables en V1 ; un nuancier de teintes
   compatibles viendra après. Limite connue : le rose Haute intensité reste assez proche du rouge « non faite » ;
-  la forme de la croix les distingue, à vérifier sur une séance de haute intensité non faite.
+  la forme de la croix les distingue, à vérifier sur une séance de haute intensité non faite. En thème clair,
+  les deux ont la même luminance : la barre de répartition garde donc un ordre fixe et des étiquettes.
 - **Barre de répartition du bilan de la semaine** : la répartition du temps de course, un segment plein
   par niveau, avec un court fondu à chaque jonction.
   Pas de dégradé continu, qui ne laisserait plus lire les proportions.
@@ -136,6 +164,9 @@ seconde palette.
   | Fait | `#C6F432` | `#4F6B00` |
   | Modifié | `#FF9F43` | `#B4530A` |
   | Non faite | `#FF5A72` | `#C42340` |
+
+  Ces couleurs servent aux icônes (3:1 minimum). Le modifié du thème clair (`#B4530A`, 4,45:1 sur la crème)
+  ne doit pas servir de couleur de petit texte.
 
 ## Typographie
 
@@ -176,31 +207,33 @@ seconde palette.
 
 - **Court** : entre 160 et 520 ms, en ralentissant à l'arrivée (ease-out).
 - **Utile** : une animation fait apparaître ou confirme. Jamais de boucle décorative.
-- **Une seule entrée, dans le sens de lecture.** Tout entre avec le même mouvement : un glissement de 12 px
-  depuis la gauche, un fondu et un léger flou de 4 px qui se dissipe, en 520 ms
-  (`cubic-bezier(.16, 1, .3, 1)`). L'ordre suit la lecture d'une semaine :
+- **Une seule entrée, dans le sens de lecture.** Tout entre avec le même mouvement, sauf les barres, qui se
+  remplissent, et le couloir du jour, qui s'allume : un glissement de 12 px depuis la gauche, un fondu et un
+  léger flou de 4 px qui se dissipe, en 520 ms (`cubic-bezier(.16, 1, .3, 1)`). L'ordre suit la lecture d'une
+  semaine :
   1. l'en-tête ;
   2. les en-têtes de jour, de gauche à droite, à 55 ms d'écart ;
   3. les cartes, cases vides et jours de repos, en diagonale : 55 ms d'écart par jour et 60 ms par ligne ;
   4. les tuiles du bilan, une par une ;
-  5. les barres (volume du jour, répartition), qui se remplissent en dernier.
+  5. le couloir du jour, qui s'allume en fondu une fois les cartes en place ;
+  6. les barres (volume du jour, répartition), qui se remplissent en dernier.
 
-  Toute la séquence tient en moins d'une seconde.
-- **Le couloir du jour s'allume en dernier**, en fondu, une fois les cartes en place.
-- **L'animation lâche son état final** une fois terminée, pour ne pas bloquer les effets de survol
-  (le soulèvement d'une carte).
+  Les départs s'échelonnent sur moins d'une seconde ; la séquence complète dure environ 1,6 s.
+- **Une animation terminée ne fige pas l'élément dans son état final**, pour ne pas bloquer les effets de
+  survol (une carte survolée se soulève de 2 px).
 - **Les mouvements réduits sont respectés** : si le système le demande, toutes les animations sont coupées.
 
 ## Accessibilité
 
 Cible : **WCAG 2.2, niveau AA** (voir [ARCHITECTURE.md](ARCHITECTURE.md)). Pour l'identité visuelle :
 
-- **Contraste** : au moins 4,5:1 pour le texte courant, 3:1 pour le grand texte (24 px et plus, ou 19 px
-  en gras) et pour les éléments d'interface. Chaque couleur de texte est vérifiée sur chacune des surfaces
-  où elle apparaît, dans les deux thèmes.
+- **Contraste** : au moins 4,5:1 pour le texte de taille normale, 3:1 pour le grand texte (24 px et plus,
+  ou 19 px en gras) et pour les éléments d'interface, dont le contour des champs (Bordure de champ).
+  Chaque couleur de texte est vérifiée sur chacune des surfaces où elle apparaît, dans les deux thèmes.
 - **Jamais la couleur seule** : un statut a sa forme et son mot, un niveau a son nom.
 - **Le focus clavier est toujours visible** : un contour net de 2 px, décalé de l'élément, en citron sur le
   thème sombre et en bleu nuit sur le thème clair.
+- **Cibles d'au moins 24 × 24 px** pour tout élément cliquable (44 × 44 px visés sur mobile).
 - **Les mouvements réduits sont respectés** (voir Mouvement).
 
 ## Ton
